@@ -15,5 +15,10 @@ cond do
   !year == 2015 -> require "american/am_card_nmjl_2015"
   !year == 2014 -> require "american/am_card_nmjl_2014"
   !year == 2013 -> require "american/am_card_nmjl_2013"
+  !year == 2012 -> require "american/am_card_nmjl_2012"
+  !year == 2011 -> require "american/am_card_nmjl_2011"
+  !year == 2010 -> require "american/am_card_nmjl_2010"
+  !year == 2009 -> require "american/am_card_nmjl_2009"
+  !year == 2008 -> require "american/am_card_nmjl_2008"
   true          -> require "american/am_card_nmjl_2026"
 end
