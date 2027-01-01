@@ -52,3 +52,19 @@ define_yaku yaku, "Singles and Pairs #4", [50, "Pts"], @uniq and @concealed and 
 define_yaku yaku, "Singles and Pairs #5", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], [~a"11a 33a 55a 77a 99a 11b 11c", ~a"11a 33a 55a 77a 99a 33b 33c", ~a"11a 33a 55a 77a 99a 55b 55c", ~a"11a 33a 55a 77a 99a 77b 77c", ~a"11a 33a 55a 77a 99a 99b 99c"]), ["Jokerless"]
 define_yaku yaku, "Singles and Pairs #6", [50, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], ~a"336a 33669b 336699c"), ["Jokerless"]
 define_yaku yaku, "Singles and Pairs #7", [75, "Pts"], @uniq and @concealed and match(["hand", "call_tiles", "winning_tile"], [~a"FF 2008a NEWS 2008a", ~a"FF 2008a NEWS 2008b"]), ["Jokerless"]
+
+define_button "4_am_sextet",
+  display_name: "Sextet",
+  show_when: status_missing("match_start", "dead_hand") and not_our_turn and not_no_tiles_remaining and someone_else_just_discarded and call_available,
+  precedence_over: ["1_am_pung", "2_am_kong", "3_am_quint", "4_am_sextet"],
+  call: [[0, 0, 0, 0, 0], ["1f", "1f", "1f", "1f", "1f"]],
+  call_name: "am_sextet",
+  call_conditions: hand_length_at_least(6)
+    and not_called_tile_contains(@jokers, 1)
+    and (call_contains([+@flowers, +@jokers], 6) or not_call_contains([+@flowers], 1))
+  do
+    big_text("Sextet")
+    call
+    change_turn("self")
+    recalculate_buttons
+  end
