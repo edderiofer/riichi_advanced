@@ -1,7 +1,14 @@
 defmodule RiichiAdvanced.Constants do
   @version "v1.6.0." <> (System.cmd("git", ["rev-parse", "--short", "HEAD"]) |> elem(0) |> String.trim())
-
   def version, do: @version
+  
+  @recent_updates [
+    "(31 Dec 2026) Added Pure Majan riichi preset and scoring mod.",
+    "(31 Dec 2026) Added Suzume-Jong.",
+    "(30 Dec 2026) Added Operation Fortune riichi preset for Mahjong Soul.",
+    "(29 Dec 2026) Added Ryanhan Shibari riichi mod.",
+  ]
+  def recent_updates, do: @recent_updates
 
   @to_tile %{"1m"=>:"1m", "2m"=>:"2m", "3m"=>:"3m", "4m"=>:"4m", "5m"=>:"5m", "6m"=>:"6m", "7m"=>:"7m", "8m"=>:"8m", "9m"=>:"9m", "10m"=>:"10m", "0m"=>:"0m",
              "1p"=>:"1p", "2p"=>:"2p", "3p"=>:"3p", "4p"=>:"4p", "5p"=>:"5p", "6p"=>:"6p", "7p"=>:"7p", "8p"=>:"8p", "9p"=>:"9p", "10p"=>:"10p", "0p"=>:"0p",
@@ -497,6 +504,7 @@ defmodule RiichiAdvanced.Constants do
     {"taiwanese",    "Taiwanese", "16-tile mahjong with riichi mechanics."},
     {"bloody30faan", "Bloody 30-Faan Jokers", "Bloody end rules mahjong, with Vietnamese jokers, and somehow more yaku than MCR."},
     {"american",     "American (NMJL)", "American Mah-Jongg. Assemble hands with jokers, and declare other players' hands dead. Rules are slightly different from MJME 2024 (see rules page)."},
+    {"card_free",    "American (Card-Free)", "Card-Free American Mah-Jongg. Adapt your hand to the nearest category based on vibes, instead of a card. This is in beta since it's buggy and the AI doesn't know how to play."},
     {"vietnamese",   "Vietnamese", "Mahjong with eight differently powerful joker tiles."},
     {"malaysian",    "Malaysian", "Three-player mahjong with 16 flowers, a unique joker tile, and instant payouts."},
     {"singaporean",  "Singaporean", "Mahjong with various instant payouts and various unique ways to get penalized by pao."},
